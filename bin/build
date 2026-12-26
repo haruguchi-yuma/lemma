@@ -1,4 +1,6 @@
 #!/usr/bin/env ruby
+require_relative "../lib/post"
+require_relative "../lib/markdown"
 
 PATH = "_site/index.html"
 dir = File.dirname(PATH)
@@ -6,3 +8,24 @@ dir = File.dirname(PATH)
 File.unlink(dir, recursive: true) if File.exist?(dir)
 Dir.mkdir(dir, parents: true)
 File.write(PATH, "<h1>Hello</h1>")
+
+markdown = Markdown.new
+
+Dir.glob("posts/*.md") do |file|
+  post = Post.load(file)
+  post_dir = File.join(dir, "posts", post.slug)
+  Dir.mkdir(post_dir, parents: true)
+
+  text = markdown.render(post.body)
+  html = <<~HTML
+    <!DOCTYPE html>
+    <html lang="ja">
+    <meta charset="utf-8">
+    <title>#{post.title}</title>
+    <h1>#{post.title}</h1>
+    #{text}
+    </html>
+  HTML
+
+  File.write(File.join(post_dir, "index.html"), html)
+end
