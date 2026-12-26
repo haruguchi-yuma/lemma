@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+
+PATH = "_site/index.html"
+dir = File.dirname(PATH)
+
+File.unlink(dir, recursive: true) if File.exist?(dir)
+Dir.mkdir(dir, parents: true)
+File.write(PATH, "<h1>Hello</h1>")
