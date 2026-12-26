@@ -1,16 +1,7 @@
 require "yaml"
 require "date"
 
-class Post
-  attr_reader :title, :date, :slug, :body
-
-  def initialize(title:, date:, slug:, body:)
-    @title = title
-    @date = date
-    @slug = slug
-    @body = body
-  end
-
+Post = Data.define(:title, :date, :slug, :body) do
   def self.load(path)
     slug = File.basename(path, ".md")
     _, front_matter, body = File.read(path).split("---\n", 3)
