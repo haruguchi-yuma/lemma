@@ -5,3 +5,5 @@ source "https://rubygems.org"
 # gem "rails"
 
 gem "commonmarker", ">= 3.1"
+
+gem "irb", ">= 1.19", group: :development
