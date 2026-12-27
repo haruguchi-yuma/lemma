@@ -8,18 +8,23 @@ dir = File.dirname(PATH)
 
 File.unlink(dir, recursive: true) if File.exist?(dir)
 Dir.mkdir(dir, parents: true)
-File.write(PATH, "<h1>Hello</h1>")
 
-template = ERB.new(File.read("templates/post.erb"))
+posts = Dir.glob("posts/*.md").map { Post.load(it) }.sort_by(&:date).reverse
+index_template = ERB.new(File.read("templates/index.erb"))
+File.write(
+  PATH,
+  index_template.result_with_hash(posts: )
+)
+
+post_template = ERB.new(File.read("templates/post.erb"))
 markdown = Markdown.new
 
-Dir.glob("posts/*.md") do |file|
-  post = Post.load(file)
+posts.each do |post|
   post_dir = File.join(dir, "posts", post.slug)
   Dir.mkdir(post_dir, parents: true)
 
   text = markdown.render(post.body)
-  html = template.result_with_hash(title: post.title, body: text)
+  html = post_template.result_with_hash(title: post.title, body: text)
 
   File.write(File.join(post_dir, "index.html"), html)
 end
