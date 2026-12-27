@@ -2,16 +2,16 @@
 <html lang="ja">
 <meta charset="utf-8">
 <title>Lemma</title>
+<link rel="stylesheet" href="<%= url_for("/style.css") %>">
 <h1>Lemma</h1>
 <ul>
   <% posts.each do |post| %>
     <li>
       <time><%= post.date %></time>
-      <a href="posts/<%= post.slug %>/" >
+      <a href="<%= url_for("/posts/#{post.slug}/") %>">
         <%= ERB::Util.html_escape(post.title) %>
       </a>
     </li>
   <% end %>
 </ul>
 </html>
-

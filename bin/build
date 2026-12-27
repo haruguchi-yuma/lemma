@@ -1,7 +1,9 @@
 #!/usr/bin/env ruby
 require 'erb'
+require 'fileutils'
 require_relative "../lib/post"
 require_relative "../lib/markdown"
+require_relative "../lib/url_for"
 
 PATH = "_site/index.html"
 dir = File.dirname(PATH)
@@ -28,3 +30,5 @@ posts.each do |post|
 
   File.write(File.join(post_dir, "index.html"), html)
 end
+
+FileUtils.cp_r("public/.", dir)
