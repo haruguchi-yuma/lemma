@@ -1,4 +1,5 @@
 require 'commonmarker'
+require_relative './highlighter'
 
 class Markdown
   OPTIONS = {
@@ -9,6 +10,16 @@ class Markdown
   }.freeze
 
   def render(text)
-    Commonmarker.to_html(text, options: OPTIONS)
+    doc = Commonmarker.parse(text, options: OPTIONS)
+
+    code_blocks = doc.walk.select { |node| node.type == :code_block }
+    code_blocks.each do |node|
+      code = Highlighter.new.call(node.string_content, node.fence_info)
+      html = %(<pre class="highlight"><code>#{code}</code></pre>)
+      new_node = Commonmarker::Node.new(:raw, content: html)
+      node.replace(new_node)
+    end
+
+    doc.to_html(options: OPTIONS)
   end
 end
