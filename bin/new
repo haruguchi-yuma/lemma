@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+require 'date'
+
+today = Date.today.to_s
+filename = ARGV[0] || today
+text = <<~TEXT
+---
+title: 無題
+date: #{today}
+---
+TEXT
+
+path = "posts/#{filename}.md"
+
+abort "すでにあります: #{path}" if File.exist?(path)
+File.write(path, text)
