@@ -4,6 +4,9 @@
 <title><%= ERB::Util.html_escape(title) %></title>
 <link rel="stylesheet" href="<%= url_for("/style.css") %>">
 <link rel="stylesheet" href="<%= url_for("/highlight.css") %>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css" integrity="sha384-nlzWi9YwcXO4IOKWHnKc+U6Uh754Ql8KWUBUwJPgFpqCR0ChfpE448iLCZAkLg3z" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js" integrity="sha384-thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5" crossorigin="anonymous"></script>
+<script defer src="<%= url_for("/math.js") %>"></script>
 <h1><%= ERB::Util.html_escape(title) %></h1>
 <%= body %>
 </html>
