@@ -6,7 +6,8 @@ class Markdown
     extension: {
       table: true, strikethrough: true, autolink: true, footnotes: true,
       math_dollars: true, cjk_friendly_emphasis: true, header_ids: ""
-    }
+    },
+    render: { hardbreaks: true }
   }.freeze
 
   def render(text)
